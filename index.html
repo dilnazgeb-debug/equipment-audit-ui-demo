@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<!-- saved from url=(0031)http://localhost:5052/dashboard -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оборудование</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="./dashboard_files/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="./dashboard_files/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --light-bg: #ecf0f1;
+            --dark-text: #2c3e50;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: var(--dark-text);
+        }
+        
+        /* Navigation Bar */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            margin-left: 1rem;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+        }
+        
+        .nav-link.active {
+            color: white !important;
+            border-bottom: 3px solid white;
+        }
+        
+        /* Main Container */
+        .main-container {
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            font-weight: 600;
+        }
+        
+        /* Tables */
+        .table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .table thead {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .table th {
+            border: none;
+            font-weight: 600;
+            padding: 1rem;
+        }
+        
+        .table td {
+            border-color: #e0e0e0;
+            padding: 1rem;
+        }
+        
+        .table tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        /* Buttons */
+        .btn {
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.6rem 1.5rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            border-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+        }
+        
+        .btn-success:hover {
+            background-color: #229954;
+            border-color: #229954;
+        }
+        
+        /* Forms */
+        .form-control, .form-select {
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            padding: 0.75rem 1rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Alerts */
+        .alert {
+            border-radius: 8px;
+            border: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .alert-warning {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .alert-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        /* Badges */
+        .badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        .badge-success {
+            background-color: var(--success-color);
+        }
+        
+        .badge-warning {
+            background-color: var(--warning-color);
+        }
+        
+        .badge-danger {
+            background-color: var(--danger-color);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            background-color: transparent;
+            padding: 1rem 0;
+        }
+        
+        .breadcrumb-item {
+            color: var(--primary-color);
+        }
+        
+        .breadcrumb-item.active {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+        
+        /* Status Indicators */
+        .status-active {
+            color: var(--success-color);
+            font-weight: 600;
+        }
+        
+        .status-maintenance {
+            color: var(--warning-color);
+            font-weight: 600;
+        }
+        
+        .status-discontinued {
+            color: var(--danger-color);
+            font-weight: 600;
+            text-decoration: line-through;
+        }
+        
+        /* Loading Spinner */
+        .spinner-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 300px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 1rem 0;
+            }
+            
+            .card {
+                margin-bottom: 1rem;
+            }
+            
+            .nav-link {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+            
+            .table {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+    
+    
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-lg">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-cogs"></i> Система оборудования
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">
+                                <i class="fas fa-chart-line"></i> Панель управления
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="Suppliers - Industrial Supply System.html">
+                                <i class="fas fa-building"></i> Поставщики
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="Products - Industrial Supply System.html">
+                                <i class="fas fa-boxes"></i> Продукты
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="Прогноз спроса - Industrial Supply System.html">
+                                <i class="fas fa-crystal-ball"></i> Прогноз
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="Цепь поставок - Industrial Supply System.html">
+                                <i class="fas fa-project-diagram"></i> Цепочка поставок
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="Статус системы.html">
+                                <i class="fas fa-info-circle"></i> Статус
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="index.html#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle"></i> dilnazshanova
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#">
+                                    <i class="fas fa-sign-out-alt"></i> Выйти
+                                </a></li>
+                            </ul>
+                        </li>
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Flash Messages -->
+    
+        
+    
+    
+    <!-- Main Content -->
+    <main class="main-container">
+        <div class="container-lg">
+            
+
+
+
+
+<div class="container py-4">
+  <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+    <div>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-2">
+          <li class="breadcrumb-item"><a href="index.html">Главная</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Оборудование</li>
+        </ol>
+      </nav>
+      <h1 class="h3 mb-1">Оборудование</h1>
+      <p class="text-muted mb-0">Просматривайте позиции, фильтруйте по категориям и открывайте карточки оборудования.</p>
+    </div>
+<div class="d-flex flex-wrap gap-2">
+  <a href="Статус системы.html" class="btn btn-outline-secondary">
+    <i class="fas fa-heartbeat me-1"></i> Статус системы
+  </a>
+  
+  <a href="Загружка PDF — Система поставщиков.html" class="btn btn-info">
+    <i class="fas fa-file-pdf me-1"></i> Анализ PDF
+  </a>
+
+  <a href="Аудит текста.html" class="btn btn-primary">
+    <i class="fas fa-clipboard-check me-1"></i> Провести аудит
+  </a>
+</div>
+  </div>
+
+  
+
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <div class="text-muted small">Всего позиций</div>
+              <div class="h3 mb-0">20</div>
+            </div>
+            <div class="fs-2 text-primary">
+              <i class="fas fa-boxes"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <div class="text-muted small">В работе</div>
+              <div class="h3 mb-0">18</div>
+            </div>
+            <div class="fs-2 text-success">
+              <i class="fas fa-circle-check"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <div class="text-muted small">На обслуживании</div>
+              <div class="h3 mb-0">2</div>
+            </div>
+            <div class="fs-2 text-warning">
+              <i class="fas fa-screwdriver-wrench"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <div class="text-muted small">Критично</div>
+              <div class="h3 mb-0">0</div>
+            </div>
+            <div class="fs-2 text-danger">
+              <i class="fas fa-triangle-exclamation"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <form method="get" class="row g-3 align-items-end">
+        <div class="col-12 col-md-8 col-lg-6">
+          <label for="category" class="form-label">Категория</label>
+          <select id="category" name="category" class="form-select">
+            <option value="">Все категории</option>
+            
+              <option value="Compressor">Compressor</option>
+            
+              <option value="Cylinder">Cylinder</option>
+            
+              <option value="Filter">Filter</option>
+            
+              <option value="Motor">Motor</option>
+            
+              <option value="Pump">Pump</option>
+            
+              <option value="Valve">Valve</option>
+            
+          </select>
+        </div>
+        <div class="col-12 col-md-auto d-flex gap-2">
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-filter me-1"></i> Применить
+          </button>
+          <a href="index.html" class="btn btn-outline-secondary">
+            <i class="fas fa-rotate-left me-1"></i> Сбросить
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-header bg-white d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+      <div>
+        <h2 class="h5 mb-0">Список оборудования</h2>
+        <div class="text-muted small">Нажмите на название, чтобы открыть подробную карточку.</div>
+      </div>
+      <span class="badge bg-light text-dark">
+        Показано: 20
+      </span>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover mb-0 align-middle">
+        <thead class="table-light">
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Название</th>
+            <th scope="col">Категория</th>
+            <th scope="col">Бренд / модель</th>
+            <th scope="col">Местоположение</th>
+            <th scope="col">Статус</th>
+            <th scope="col" class="text-end">Действия</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            
+              
+              
+              
+                
+              
+              <tr>
+                <td class="text-muted">1</td>
+                <td>
+  <div class="fw-semibold">
+    Kaishan KS-30
+  </div>
+  
+    <div class="text-muted small">30 kW, 3-phase, 8 bar, 8000 RPM, Direct drive</div>
+  
+</td>
+                <td>Compressor</td>
+                <td>
+                  <div>Kaishan</div>
+                  <div class="text-muted small">KS-30</div>
+                </td>
+                <td>—</td>
+                <td>
+                  
+                    <span class="badge bg-success">В работе</span>
+                  
+                </td>
+                <td class="text-end">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-eye me-1"></i> Открыть
+                  </a>
+                </td>
+              </tr>
+            
+              
+              
+              
+                
+              
+              <tr>
+                <td class="text-muted">2</td>
+                <td>
+  <div class="fw-semibold">
+    Fusheng FS-45
+  </div>
+  
+    <div class="text-muted small">45 kW, 3-phase, 10 bar, 7500 RPM, Belt drive</div>
+  
+</td>
+                <td>Compressor</td>
+                <td>
+                  <div>Fusheng</div>
+                  <div class="text-muted small">FS-45</div>
+                </td>
+                <td>—</td>
+                <td>
+                  
+                    <span class="badge bg-success">В работе</span>
+                  
+                </td>
+                <td class="text-end">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-eye me-1"></i> Открыть
+                  </a>
+                </td>
+              </tr>
+            
+              
+              
+              
+                
+              
+              <tr>
+                <td class="text-muted">3</td>
+                <td>
+  <div class="fw-semibold">
+    DENAIR DA-75
+  </div>
+  
+    <div class="text-muted small">75 kW, 3-phase, 13 bar, 6000 RPM, Screw type</div>
+  
+</td>
+                <td>Compressor</td>
+                <td>
+                  <div>DENAIR</div>
+                  <div class="text-muted small">DA-75</div>
+                </td>
+                <td>—</td>
+                <td>
+                  
+                    <span class="badge bg-success">В работе</span>
+                  
+                </td>
+                <td class="text-end">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-eye me-1"></i> Открыть
+                  </a>
+                </td>
+              </tr>
+            
+              
+              
+              
+                
+              
+              <tr>
+                <td class="text-muted">4</td>
+                <td>
+  <div class="fw-semibold">
+    Atlas Copco CP-50
+  </div>
+  
+    <div class="text-muted small">50 m³/h, 100m head, 37 kW, Centrifugal</div>
+  
+</td>
+                <td>Pump</td>
+                <td>
+                  <div>Atlas Copco</div>
+                  <div class="text-muted small">CP-50</div>
+                </td>
+                <td>—</td>
+                <td>
+                  
+                    <span class="badge bg-warning text-dark">На обслуживании</span>
+                  
+                </td>
+                <td class="text-end">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-eye me-1"></i> Открыть
+                  </a>
+                </td>
+              </tr>
+            
+              
+              
+              
+                
+              
+              <tr>
+                <td class="text-muted">5</td>
+                <td>
+  <div class="fw-semibold">
+    Ingersoll Rand IR-75
+  </div>
+  
+    <div class="text-muted small">75 m³/h, 150m head, 55 kW, Centrifugal</div>
+  
+</td>
+                <td>Pump</td>
+                <td>
+                  <div>Ingersoll Rand</div>
+                  <div class="text-muted small">IR-75</div>
+                </td>
+                <td>—</td>
+                <td>
+                  
+                    <span class="badge bg-success">В работе</span>
+                  
+                </td>
+                <td class="text-end">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-eye me-1"></i> Открыть
+                  </a>
+                </td>
+              </tr>
+            
+              
+              
+              
+                
+              
+              <tr>
+                <td class="text-muted">6</td>
+                <td>
+  <div class="fw-semibold">
+    Grundfos CR32-3
+  </div>
+  
+    <div class="text-muted small">32 m³/h, 80m head, 22 kW, Vertical turbine</div>
+  
+</td>
+                <td>Pump</td>
+                <td>
+                  <div>Grundfos</div>
+                  <div class="text-muted small">CR32-3</div>
+                </td>
+                <td>—</td>
+                <td>
+                  
+                    <span class="badge bg-success">В работе</span>
+                  
+                </td>
+                <td class="text-end">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-eye me-1"></i> Открыть
+                  </a>
+                </td>
+              </tr>
+            
+              
+              
+              
+                
+              
+              <tr>
+                <td class="text-muted">7</td>
+                <td>
+  <div class="fw-semibold">
+    Siemens 1LA7-163-4A
+  </div>
+  
+    <div class="text-muted small">22 kW, 4-pole, 1500 RPM, 380V AC, Premium efficiency</div>
+  
+</td>
+                <td>Motor</td>
+                <td>
+                  <div>Siemens</div>
+                  <div class="text-muted small">1LA7-163-4A</div>
+                </td>
+                <td>—</td>
+                <td>
+                  
+                    <span class="badge bg-success">В работе</span>
+                  
+                </td>
+                <td class="text-end">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-eye me-1"></i> Открыть
+                  </a>
+                </td>
+              </tr>
+            
+              
+              
+              
+                
+              
+              <tr>
+                <td class="text-muted">8</td>
+                <td>
+  <div class="fw-semibold">
+    ABB M3BP180MLB4
+  </div>
+  
+    <div class="text-muted small">37 kW, 4-pole, 1500 RPM, 380V AC, Flange mount</div>
+  
+</td>
+                <td>Motor</td>
+                <td>
+                  <div>ABB</div>
+                  <div class="text-muted small">M3BP180MLB4</div>
+                </td>
+                <td>—</td>
+                <td>
+                  
+                    <span class="badge bg-success">В работе</span>
+                  
+                </td>
+                <td class="text-end">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-eye me-1"></i> Открыть
+                  </a>
+                </td>
+              </tr>
+            
+              
+              
+              
+                
+              
+              <tr>
+                <td class="text-muted">9</td>
+                <td>
+  <div class="fw-semibold">
+    WEG W22-056M
+  </div>
+  
+    <div class="text-muted small">55 kW, 6-pole, 1000 RPM, 380V AC, Energy saver</div>
+  
+</td>
+                <td>Motor</td>
+                <td>
+                  <div>WEG</div>
+                  <div class="text-muted small">W22-056M</div>
+                </td>
+                <td>—</td>
+                <td>
+                  
+                    <span class="badge bg-success">В работе</span>
+                  
+                </td>
+                <td class="text-end">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-eye me-1"></i> Открыть
+                  </a>
+                </td>
+              </tr>
+            
+              
+              
+              
+                
+              
+              <tr>
+                <td class="text-muted">10</td>
+                <td>
+  <div class="fw-semibold">
+    Bosch 1.4006P
+  </div>
+  
+    <div class="text-muted small">Air filter, 100 µm, Paper cartridge, Max 10 bar</div>
+  
+</td>
+                <td>Filter</td>
+                <td>
+                  <div>Bosch</div>
+                  <div class="text-muted small">1.4006P</div>
+                </td>
+                <td>—</td>
+                <td>
+                  
+                    <span class="badge bg-success">В работе</span>
+                  
+                </td>
+                <td class="text-end">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-eye me-1"></i> Открыть
+                  </a>
+                </td>
+              </tr>
+            
+              
+              
+              
+                
+              
+              <tr>
+                <td class="text-muted">11</td>
+                <td>
+  <div class="fw-semibold">
+    Donaldson P181093
+  </div>
+  
+    <div class="text-muted small">Air filter, 3 µm, Hydraulic, Max 25 bar</div>
+  
+</td>
+                <td>Filter</td>
+                <td>
+                  <div>Donaldson</div>
+                  <div class="text-muted small">P181093</div>
+                </td>
+                <td>—</td>
+                <td>
+                  
+                    <span class="badge bg-success">В работе</span>
+                  
+                </td>
+                <td class="text-end">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-eye me-1"></i> Открыть
+                  </a>
+                </td>
+              </tr>
+            
+              
+              
+              
+                
+              
+              <tr>
+                <td class="text-muted">12</td>
+                <td>
+  <div class="fw-semibold">
+    Parker HDA4700
+  </div>
+  
+    <div class="text-muted small">Cartridge filter, 10 µm, High flow, Max 30 bar</div>
+  
+</td>
+                <td>Filter</td>
+                <td>
+                  <div>Parker</div>
+                  <div class="text-muted small">HDA4700</div>
+                </td>
+                <td>—</td>
+                <td>
+                  
+                    <span class="badge bg-warning text-dark">На обслуживании</span>
+                  
+                </td>
+                <td class="text-end">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-eye me-1"></i> Открыть
+                  </a>
+                </td>
+              </tr>
+            
+              
+              
+              
+                
+              
+              <tr>
+                <td class="text-muted">13</td>
+                <td>
+  <div class="fw-semibold">
+    Hydac WSM02
+  </div>
+  
+    <div class="text-muted small">Directional control valve, 4/3, Spool, NG10, Max 350 bar</div>
+  
+</td>
+                <td>Valve</td>
+                <td>
+                  <div>Hydac</div>
+                  <div class="text-muted small">WSM02</div>
+                </td>
+                <td>—</td>
+                <td>
+                  
+                    <span class="badge bg-success">В работе</span>
+                  
+                </td>
+                <td class="text-end">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-eye me-1"></i> Открыть
+                  </a>
+                </td>
+              </tr>
+            
+              
+              
+              
+                
+              
+              <tr>
+                <td class="text-muted">14</td>
+                <td>
+  <div class="fw-semibold">
+    Moog D633
+  </div>
+  
+    <div class="text-muted small">Proportional directional valve, NG10, Max 280 bar</div>
+  
+</td>
+                <td>Valve</td>
+                <td>
+                  <div>Moog</div>
+                  <div class="text-muted small">D633</div>
+                </td>
+                <td>—</td>
+                <td>
+                  
+                    <span class="badge bg-success">В работе</span>
+                  
+                </td>
+                <td class="text-end">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-eye me-1"></i> Открыть
+                  </a>
+                </td>
+              </tr>
+            
+              
+              
+              
+                
+              
+              <tr>
+                <td class="text-muted">15</td>
+                <td>
+  <div class="fw-semibold">
+    Rexroth 4WRZ10
+  </div>
+  
+    <div class="text-muted small">Proportional pressure relief, NG25, Max 350 bar</div>
+  
+</td>
+                <td>Valve</td>
+                <td>
+                  <div>Rexroth</div>
+                  <div class="text-muted small">4WRZ10</div>
+                </td>
+                <td>—</td>
+                <td>
+                  
+                    <span class="badge bg-success">В работе</span>
+                  
+                </td>
+                <td class="text-end">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-eye me-1"></i> Открыть
+                  </a>
+                </td>
+              </tr>
+            
+              
+              
+              
+                
+              
+              <tr>
+                <td class="text-muted">16</td>
+                <td>
+  <div class="fw-semibold">
+    Bosch Rexroth CDT1MS-20-16-40
+  </div>
+  
+    <div class="text-muted small">Telescopic cylinder, 20 mm bore, 100 mm stroke, Max 210 bar</div>
+  
+</td>
+                <td>Cylinder</td>
+                <td>
+                  <div>Bosch Rexroth</div>
+                  <div class="text-muted small">CDT1MS-20-16-40</div>
+                </td>
+                <td>—</td>
+                <td>
+                  
+                    <span class="badge bg-success">В работе</span>
+                  
+                </td>
+                <td class="text-end">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-eye me-1"></i> Открыть
+                  </a>
+                </td>
+              </tr>
+            
+              
+              
+              
+                
+              
+              <tr>
+                <td class="text-muted">17</td>
+                <td>
+  <div class="fw-semibold">
+    Parker GR2-125
+  </div>
+  
+    <div class="text-muted small">Pneumatic cylinder, 125 mm bore, Compact, Max 10 bar</div>
+  
+</td>
+                <td>Cylinder</td>
+                <td>
+                  <div>Parker</div>
+                  <div class="text-muted small">GR2-125</div>
+                </td>
+                <td>—</td>
+                <td>
+                  
+                    <span class="badge bg-success">В работе</span>
+                  
+                </td>
+                <td class="text-end">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-eye me-1"></i> Открыть
+                  </a>
+                </td>
+              </tr>
+            
+              
+              
+              
+                
+              
+              <tr>
+                <td class="text-muted">18</td>
+                <td>
+  <div class="fw-semibold">
+    Atos DHE-0619
+  </div>
+  
+    <div class="text-muted small">Proportional pressure control, NG10, Max 350 bar</div>
+  
+</td>
+                <td>Cylinder</td>
+                <td>
+                  <div>Atos</div>
+                  <div class="text-muted small">DHE-0619</div>
+                </td>
+                <td>—</td>
+                <td>
+                  
+                    <span class="badge bg-success">В работе</span>
+                  
+                </td>
+                <td class="text-end">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-eye me-1"></i> Открыть
+                  </a>
+                </td>
+              </tr>
+            
+              
+              
+              
+                
+              
+              <tr>
+                <td class="text-muted">19</td>
+                <td>
+  <div class="fw-semibold">
+    KSB ETABLOC G40-200
+  </div>
+  
+    <div class="text-muted small">40 m³/h, 180m head, 30 kW, Submersible</div>
+  
+</td>
+                <td>Pump</td>
+                <td>
+                  <div>KSB</div>
+                  <div class="text-muted small">ETABLOC G40-200</div>
+                </td>
+                <td>—</td>
+                <td>
+                  
+                    <span class="badge bg-success">В работе</span>
+                  
+                </td>
+                <td class="text-end">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-eye me-1"></i> Открыть
+                  </a>
+                </td>
+              </tr>
+            
+              
+              
+              
+                
+              
+              <tr>
+                <td class="text-muted">20</td>
+                <td>
+  <div class="fw-semibold">
+    DENAIR DA-15
+  </div>
+  
+    <div class="text-muted small">15 kW, 1-phase, 8 bar, 5000 RPM, Portable</div>
+  
+</td>
+                <td>Compressor</td>
+                <td>
+                  <div>DENAIR</div>
+                  <div class="text-muted small">DA-15</div>
+                </td>
+                <td>—</td>
+                <td>
+                  
+                    <span class="badge bg-success">В работе</span>
+                  
+                </td>
+                <td class="text-end">
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-eye me-1"></i> Открыть
+                  </a>
+                </td>
+              </tr>
+            
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container-lg">
+            <p>© 2026 Система управления промышленным оборудованием | 
+                <span id="data-mode">📊 Продакшн (JSON (Demo Mode))</span>
+            </p>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem;">
+                <i class="fas fa-lock"></i> Безопасно | 
+                <i class="fas fa-database"></i> Умное управление данными
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="./dashboard_files/bootstrap.bundle.min.js"></script>
+    
+    <!-- Base Scripts -->
+    <script>
+        // Get and display data mode
+        fetch('/api/status')
+            .then(response => response.json())
+            .then(data => {
+                const modeElement = document.getElementById('data-mode');
+                if (modeElement) {
+                    modeElement.textContent = '📊 ' + (data.mode === 'PRODUCTION' ? 'Продакшн' : 'Локальная разработка') + ' (' + data.data_source + ')';
+                }
+            })
+            .catch(error => console.log('Не удалось получить статус:', error));
+        
+        // Auto-dismiss alerts after 5 seconds
+        document.querySelectorAll('.alert').forEach(alert => {
+            setTimeout(() => {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            }, 5000);
+        });
+    </script>
+    
+    
+
+</body></html>

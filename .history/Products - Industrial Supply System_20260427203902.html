@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<!-- saved from url=(0030)http://localhost:5052/products -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Industrial Supply System</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="./Products - Industrial Supply System_files/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="./Products - Industrial Supply System_files/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --light-bg: #ecf0f1;
+            --dark-text: #2c3e50;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: var(--dark-text);
+        }
+        
+        /* Navigation Bar */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            margin-left: 1rem;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+        }
+        
+        .nav-link.active {
+            color: white !important;
+            border-bottom: 3px solid white;
+        }
+        
+        /* Main Container */
+        .main-container {
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            font-weight: 600;
+        }
+        
+        /* Tables */
+        .table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .table thead {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .table th {
+            border: none;
+            font-weight: 600;
+            padding: 1rem;
+        }
+        
+        .table td {
+            border-color: #e0e0e0;
+            padding: 1rem;
+        }
+        
+        .table tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        /* Buttons */
+        .btn {
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.6rem 1.5rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            border-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+        }
+        
+        .btn-success:hover {
+            background-color: #229954;
+            border-color: #229954;
+        }
+        
+        /* Forms */
+        .form-control, .form-select {
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            padding: 0.75rem 1rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Alerts */
+        .alert {
+            border-radius: 8px;
+            border: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .alert-warning {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .alert-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        /* Badges */
+        .badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        .badge-success {
+            background-color: var(--success-color);
+        }
+        
+        .badge-warning {
+            background-color: var(--warning-color);
+        }
+        
+        .badge-danger {
+            background-color: var(--danger-color);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            background-color: transparent;
+            padding: 1rem 0;
+        }
+        
+        .breadcrumb-item {
+            color: var(--primary-color);
+        }
+        
+        .breadcrumb-item.active {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+        
+        /* Status Indicators */
+        .status-active {
+            color: var(--success-color);
+            font-weight: 600;
+        }
+        
+        .status-maintenance {
+            color: var(--warning-color);
+            font-weight: 600;
+        }
+        
+        .status-discontinued {
+            color: var(--danger-color);
+            font-weight: 600;
+            text-decoration: line-through;
+        }
+        
+        /* Loading Spinner */
+        .spinner-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 300px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 1rem 0;
+            }
+            
+            .card {
+                margin-bottom: 1rem;
+            }
+            
+            .nav-link {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+            
+            .table {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+    
+    
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-lg">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-cogs"></i> Система оборудования
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    
+                        <li class="nav-item">
+                            <a class="nav-link " href="Оборудование.html">
+                                <i class="fas fa-chart-line"></i> Панель управления
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="Suppliers - Industrial Supply System.html">
+                                <i class="fas fa-building"></i> Поставщики
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="Products - Industrial Supply System.html">
+                                <i class="fas fa-boxes"></i> Продукты
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="Прогноз спроса - Industrial Supply System.html">
+                                <i class="fas fa-crystal-ball"></i> Прогноз
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="Цепь поставок - Industrial Supply System.html">
+                                <i class="fas fa-project-diagram"></i> Цепочка поставок
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="Статус системы.html">
+                                <i class="fas fa-info-circle"></i> Статус
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="Products - Industrial Supply System.html#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle"></i> dilnazshanova
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#">
+                                    <i class="fas fa-sign-out-alt"></i> Выйти
+                                </a></li>
+                            </ul>
+                        </li>
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Flash Messages -->
+    
+        
+    
+    
+    <!-- Main Content -->
+    <main class="main-container">
+        <div class="container-lg">
+            
+<div class="container-fluid py-5">
+    <div class="row mb-4">
+        <div class="col-lg-12">
+            <h1 class="display-5 fw-bold mb-2">
+                <i class="fas fa-boxes" style="color: #e74c3c;"></i> Ассортимент
+            </h1>
+            <p class="text-muted">Просматривайте весь ассортимент оборудования от поставщиков.</p>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-lg-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <input type="text" class="form-control" id="productFilter" placeholder="Поиск по поставщику, модели или типу...">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light border-bottom">
+                    <h6 class="mb-0">
+                        <i class="fas fa-list"></i> Список оборудования
+                        <span class="badge bg-primary float-end" id="productCount">23</span>
+                    </h6>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0" id="productsTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th style="width: 5%">#</th>
+                                    <th style="width: 20%">Поставщик</th>
+                                    <th style="width: 15%">Модель</th>
+                                    <th style="width: 12%">Тип</th>
+                                    <th style="width: 12%">Давление</th>
+                                    <th style="width: 12%">Мощность</th>
+                                    <th style="width: 12%">Стоимость</th>
+                                    <th style="width: 12%">Емкость</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsBody">
+        <tr>
+            <td>1</td>
+            <td><strong>Shanghai Kaishan Compressor Co., Ltd.</strong></td>
+            <td>KS-7A</td>
+            <td><span class="badge bg-info">Screw</span></td>
+            <td>8 bar</td>
+            <td>7.5 kW</td>
+            <td class="text-success"><strong>$1800</strong></td>
+            <td>1.1 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>2</td>
+            <td><strong>Shanghai Kaishan Compressor Co., Ltd.</strong></td>
+            <td>KS-15A</td>
+            <td><span class="badge bg-info">Screw</span></td>
+            <td>10 bar</td>
+            <td>15 kW</td>
+            <td class="text-success"><strong>$3200</strong></td>
+            <td>2.3 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>3</td>
+            <td><strong>Shanghai Kaishan Compressor Co., Ltd.</strong></td>
+            <td>KS-37A</td>
+            <td><span class="badge bg-info">Screw</span></td>
+            <td>13 bar</td>
+            <td>37 kW</td>
+            <td class="text-success"><strong>$6500</strong></td>
+            <td>5.8 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>4</td>
+            <td><strong>Fusheng Industrial (Shanghai) Co., Ltd.</strong></td>
+            <td>VS-10</td>
+            <td><span class="badge bg-info">Screw</span></td>
+            <td>8 bar</td>
+            <td>11 kW</td>
+            <td class="text-success"><strong>$2200</strong></td>
+            <td>1.65 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>5</td>
+            <td><strong>Fusheng Industrial (Shanghai) Co., Ltd.</strong></td>
+            <td>VS-22</td>
+            <td><span class="badge bg-info">Screw</span></td>
+            <td>10 bar</td>
+            <td>22 kW</td>
+            <td class="text-success"><strong>$4100</strong></td>
+            <td>3.5 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>6</td>
+            <td><strong>Fusheng Industrial (Shanghai) Co., Ltd.</strong></td>
+            <td>TH-100</td>
+            <td><span class="badge bg-info">Piston</span></td>
+            <td>16 bar</td>
+            <td>7.5 kW</td>
+            <td class="text-success"><strong>$950</strong></td>
+            <td>0.6 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>7</td>
+            <td><strong>DENAIR Energy Saving Technology (Shanghai) Co., Ltd.</strong></td>
+            <td>DA-7A</td>
+            <td><span class="badge bg-info">Screw</span></td>
+            <td>7 bar</td>
+            <td>7.5 kW</td>
+            <td class="text-success"><strong>$1650</strong></td>
+            <td>1.2 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>8</td>
+            <td><strong>DENAIR Energy Saving Technology (Shanghai) Co., Ltd.</strong></td>
+            <td>DA-22A</td>
+            <td><span class="badge bg-info">Screw</span></td>
+            <td>10 bar</td>
+            <td>22 kW</td>
+            <td class="text-success"><strong>$3900</strong></td>
+            <td>3.6 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>9</td>
+            <td><strong>DENAIR Energy Saving Technology (Shanghai) Co., Ltd.</strong></td>
+            <td>DNA-37</td>
+            <td><span class="badge bg-info">Variable</span></td>
+            <td>13 bar</td>
+            <td>37 kW</td>
+            <td class="text-success"><strong>$8200</strong></td>
+            <td>6.2 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>10</td>
+            <td><strong>DENAIR Energy Saving Technology (Shanghai) Co., Ltd.</strong></td>
+            <td>DNA-75</td>
+            <td><span class="badge bg-info">Variable</span></td>
+            <td>13 bar</td>
+            <td>75 kW</td>
+            <td class="text-success"><strong>$15500</strong></td>
+            <td>13 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>11</td>
+            <td><strong>Tengyu Compressor Technology Co., Ltd.</strong></td>
+            <td>TY-11B</td>
+            <td><span class="badge bg-info">Piston</span></td>
+            <td>8 bar</td>
+            <td>11 kW</td>
+            <td class="text-success"><strong>$1100</strong></td>
+            <td>1.4 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>12</td>
+            <td><strong>Tengyu Compressor Technology Co., Ltd.</strong></td>
+            <td>TY-30S</td>
+            <td><span class="badge bg-info">Screw</span></td>
+            <td>10 bar</td>
+            <td>30 kW</td>
+            <td class="text-success"><strong>$5800</strong></td>
+            <td>5 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>13</td>
+            <td><strong>Sino Compressor Manufacturing (Shenzhen) Ltd.</strong></td>
+            <td>SC-5.5</td>
+            <td><span class="badge bg-info">Piston</span></td>
+            <td>8 bar</td>
+            <td>5.5 kW</td>
+            <td class="text-success"><strong>$780</strong></td>
+            <td>0.72 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>14</td>
+            <td><strong>Sino Compressor Manufacturing (Shenzhen) Ltd.</strong></td>
+            <td>SC-18S</td>
+            <td><span class="badge bg-info">Screw</span></td>
+            <td>10 bar</td>
+            <td>18.5 kW</td>
+            <td class="text-success"><strong>$3400</strong></td>
+            <td>3 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>15</td>
+            <td><strong>Sino Compressor Manufacturing (Shenzhen) Ltd.</strong></td>
+            <td>SC-55S</td>
+            <td><span class="badge bg-info">Screw</span></td>
+            <td>13 bar</td>
+            <td>55 kW</td>
+            <td class="text-success"><strong>$11000</strong></td>
+            <td>9.5 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>16</td>
+            <td><strong>SGS Industrial Equipment Co., Ltd.</strong></td>
+            <td>SGS-15</td>
+            <td><span class="badge bg-info">Screw</span></td>
+            <td>8 bar</td>
+            <td>15 kW</td>
+            <td class="text-success"><strong>$3100</strong></td>
+            <td>2.4 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>17</td>
+            <td><strong>SGS Industrial Equipment Co., Ltd.</strong></td>
+            <td>SGS-45</td>
+            <td><span class="badge bg-info">Screw</span></td>
+            <td>10 bar</td>
+            <td>45 kW</td>
+            <td class="text-success"><strong>$8900</strong></td>
+            <td>7.8 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>18</td>
+            <td><strong>SGS Industrial Equipment Co., Ltd.</strong></td>
+            <td>SGS-110</td>
+            <td><span class="badge bg-info">Screw</span></td>
+            <td>13 bar</td>
+            <td>110 kW</td>
+            <td class="text-success"><strong>$22000</strong></td>
+            <td>19.5 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>19</td>
+            <td><strong>Jucai Pneumatic Equipment Manufacturing</strong></td>
+            <td>JC-7.5</td>
+            <td><span class="badge bg-info">Piston</span></td>
+            <td>8 bar</td>
+            <td>7.5 kW</td>
+            <td class="text-success"><strong>$880</strong></td>
+            <td>0.9 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>20</td>
+            <td><strong>Jucai Pneumatic Equipment Manufacturing</strong></td>
+            <td>JC-22S</td>
+            <td><span class="badge bg-info">Screw</span></td>
+            <td>10 bar</td>
+            <td>22 kW</td>
+            <td class="text-success"><strong>$4300</strong></td>
+            <td>3.7 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>21</td>
+            <td><strong>SinoTech Compressor &amp; Pneumatics Ltd.</strong></td>
+            <td>ST-11A</td>
+            <td><span class="badge bg-info">Screw</span></td>
+            <td>8 bar</td>
+            <td>11 kW</td>
+            <td class="text-success"><strong>$2400</strong></td>
+            <td>1.8 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>22</td>
+            <td><strong>SinoTech Compressor &amp; Pneumatics Ltd.</strong></td>
+            <td>ST-30A</td>
+            <td><span class="badge bg-info">Screw</span></td>
+            <td>10 bar</td>
+            <td>30 kW</td>
+            <td class="text-success"><strong>$6100</strong></td>
+            <td>5.1 m³/min</td>
+        </tr>
+    
+        <tr>
+            <td>23</td>
+            <td><strong>SinoTech Compressor &amp; Pneumatics Ltd.</strong></td>
+            <td>ST-90VF</td>
+            <td><span class="badge bg-info">Variable</span></td>
+            <td>13 bar</td>
+            <td>90 kW</td>
+            <td class="text-success"><strong>$19000</strong></td>
+            <td>16 m³/min</td>
+        </tr>
+    </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let allProducts = [];
+
+document.addEventListener('DOMContentLoaded', function() {
+    loadProducts();
+    document.getElementById('productFilter').addEventListener('input', filterProducts);
+});
+
+function loadProducts() {
+    // Load from suppliers data
+    fetch('/api/suppliers-data')
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                allProducts = [];
+                data.suppliers.forEach((sup, idx) => {
+                    sup.products?.forEach(p => {
+                        allProducts.push({
+                            id: allProducts.length + 1,
+                            supplier: sup.company_name,
+                            ...p
+                        });
+                    });
+                });
+                displayProducts(allProducts);
+            }
+        })
+        .catch(e => {
+            console.error('Error:', e);
+            document.getElementById('productsBody').innerHTML = 
+                '<tr><td colspan="8" class="text-danger text-center py-4">Error loading products</td></tr>';
+        });
+}
+
+function displayProducts(items) {
+    const tbody = document.getElementById('productsBody');
+    const count = document.getElementById('productCount');
+    
+    if (items.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">No products found</td></tr>';
+        count.textContent = '0';
+        return;
+    }
+    
+    count.textContent = items.length;
+    tbody.innerHTML = items.map((p, idx) => `
+        <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${p.supplier}</strong></td>
+            <td>${p.model}</td>
+            <td><span class="badge bg-info">${p.type || 'N/A'}</span></td>
+            <td>${p.pressure_bar || 'N/A'} bar</td>
+            <td>${p.power_kw || 'N/A'} kW</td>
+            <td class="text-success"><strong>$${p.price_usd || 'N/A'}</strong></td>
+            <td>${p.capacity_m3min ? p.capacity_m3min + ' m³/min' : 'N/A'}</td>
+        </tr>
+    `).join('');
+}
+
+function filterProducts() {
+    const search = document.getElementById('productFilter').value.toLowerCase();
+    const filtered = allProducts.filter(p => {
+        return p.supplier.toLowerCase().includes(search) || 
+               p.model.toLowerCase().includes(search) || 
+               (p.type && p.type.toLowerCase().includes(search));
+    });
+    displayProducts(filtered);
+}
+</script>
+
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container-lg">
+            <p>© 2026 Система управления промышленным оборудованием | 
+                <span id="data-mode">📊 Продакшн (JSON (Demo Mode))</span>
+            </p>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem;">
+                <i class="fas fa-lock"></i> Безопасно | 
+                <i class="fas fa-database"></i> Умное управление данными
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="./Products - Industrial Supply System_files/bootstrap.bundle.min.js"></script>
+    
+    <!-- Base Scripts -->
+    <script>
+        // Get and display data mode
+        fetch('/api/status')
+            .then(response => response.json())
+            .then(data => {
+                const modeElement = document.getElementById('data-mode');
+                if (modeElement) {
+                    modeElement.textContent = '📊 ' + (data.mode === 'PRODUCTION' ? 'Продакшн' : 'Локальная разработка') + ' (' + data.data_source + ')';
+                }
+            })
+            .catch(error => console.log('Не удалось получить статус:', error));
+        
+        // Auto-dismiss alerts after 5 seconds
+        document.querySelectorAll('.alert').forEach(alert => {
+            setTimeout(() => {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            }, 5000);
+        });
+    </script>
+    
+    
+
+</body></html>

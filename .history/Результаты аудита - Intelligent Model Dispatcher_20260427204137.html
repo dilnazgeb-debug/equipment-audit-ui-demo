@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<!-- saved from url=(0034)http://localhost:5052/audit-result -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Результаты аудита - Intelligent Model Dispatcher</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="./Результаты аудита - Intelligent Model Dispatcher_files/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="./Результаты аудита - Intelligent Model Dispatcher_files/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --light-bg: #ecf0f1;
+            --dark-text: #2c3e50;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: var(--dark-text);
+        }
+        
+        /* Navigation Bar */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            margin-left: 1rem;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+        }
+        
+        .nav-link.active {
+            color: white !important;
+            border-bottom: 3px solid white;
+        }
+        
+        /* Main Container */
+        .main-container {
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            font-weight: 600;
+        }
+        
+        /* Tables */
+        .table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .table thead {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .table th {
+            border: none;
+            font-weight: 600;
+            padding: 1rem;
+        }
+        
+        .table td {
+            border-color: #e0e0e0;
+            padding: 1rem;
+        }
+        
+        .table tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        /* Buttons */
+        .btn {
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.6rem 1.5rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            border-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+        }
+        
+        .btn-success:hover {
+            background-color: #229954;
+            border-color: #229954;
+        }
+        
+        /* Forms */
+        .form-control, .form-select {
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            padding: 0.75rem 1rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Alerts */
+        .alert {
+            border-radius: 8px;
+            border: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .alert-warning {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .alert-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        /* Badges */
+        .badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        .badge-success {
+            background-color: var(--success-color);
+        }
+        
+        .badge-warning {
+            background-color: var(--warning-color);
+        }
+        
+        .badge-danger {
+            background-color: var(--danger-color);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            background-color: transparent;
+            padding: 1rem 0;
+        }
+        
+        .breadcrumb-item {
+            color: var(--primary-color);
+        }
+        
+        .breadcrumb-item.active {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+        
+        /* Status Indicators */
+        .status-active {
+            color: var(--success-color);
+            font-weight: 600;
+        }
+        
+        .status-maintenance {
+            color: var(--warning-color);
+            font-weight: 600;
+        }
+        
+        .status-discontinued {
+            color: var(--danger-color);
+            font-weight: 600;
+            text-decoration: line-through;
+        }
+        
+        /* Loading Spinner */
+        .spinner-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 300px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 1rem 0;
+            }
+            
+            .card {
+                margin-bottom: 1rem;
+            }
+            
+            .nav-link {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+            
+            .table {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+    
+    
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-lg">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-cogs"></i> Система оборудования
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    
+                        <li class="nav-item">
+                            <a class="nav-link " href="Оборудование.html">
+                                <i class="fas fa-chart-line"></i> Панель управления
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="Suppliers - Industrial Supply System.html">
+                                <i class="fas fa-building"></i> Поставщики
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="Products - Industrial Supply System.html">
+                                <i class="fas fa-boxes"></i> Продукты
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="Прогноз спроса - Industrial Supply System.html">
+                                <i class="fas fa-crystal-ball"></i> Прогноз
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="Цепь поставок - Industrial Supply System.html">
+                                <i class="fas fa-project-diagram"></i> Цепочка поставок
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="Статус системы.html">
+                                <i class="fas fa-info-circle"></i> Статус
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="Результаты аудита - Intelligent Model Dispatcher.html#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle"></i> dilnazshanova
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#">
+                                    <i class="fas fa-sign-out-alt"></i> Выйти
+                                </a></li>
+                            </ul>
+                        </li>
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Flash Messages -->
+    
+        
+    
+    
+    <!-- Main Content -->
+    <main class="main-container">
+        <div class="container-lg">
+            
+<nav aria-label="breadcrumb" class="mb-4 mt-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="Оборудование.html">Панель управления</a></li>
+        <li class="breadcrumb-item"><a href="Аудит текста.html">Аудит оборудования</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Результаты</li>
+    </ol>
+</nav>
+
+<div class="row mb-4">
+    <div class="col-lg-10 mx-auto">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <h1 class="h2 mb-2">
+                    <i class="fas fa-file-check"></i> Результаты аудита
+                </h1>
+                <p class="text-muted mb-0">
+                    Интеллектуальный анализ оборудования на основе NLP + ML
+                </p>
+            </div>
+
+            
+            
+            
+
+            <div class="text-center">
+                <div class="p-4 rounded audit-status-card audit-status-card--green">
+                    <div class="audit-status-icon audit-status-icon--green">
+                        
+                            <i class="fas fa-check-circle"></i>
+                        
+                    </div>
+                    <h4 class="audit-status-title audit-status-title--green">
+                        Низкий риск отказа
+                    </h4>
+                    <p class="mb-0 small fw-semibold">
+                        Риск отказа: 34.2%
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-language"></i> Сводка NLP — что распознал ИИ
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <h6 class="text-muted mb-2">
+                            <i class="fas fa-cube"></i> Тип оборудования
+                        </h6>
+                        
+                            <p class="h5 mb-2">
+                                <span class="badge bg-primary equipment-badge">
+                                    Cooler Failure Predictor
+                                </span>
+                            </p>
+                            <p class="small text-muted mb-0">
+                                Модель: <code>cooler_model.pkl</code>
+                            </p>
+                        
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <h6 class="text-muted mb-2">
+                            <i class="fas fa-chart-pie"></i> Полнота извлечения
+                        </h6>
+                        
+                            <div class="progress audit-progress">
+                                
+                                
+                                
+                                <div class="progress-bar audit-progress-bar" data-confidence="100.0" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width: 100%;">
+                                    5/5 параметров
+                                </div>
+                            </div>
+                        
+                    </div>
+                </div>
+
+                
+                    <hr>
+                    <h6 class="mb-3">Определённые параметры:</h6>
+                    <div class="row">
+                        
+                            <div class="col-md-6 col-lg-4 mb-3">
+                                
+                            </div>
+                        
+                            <div class="col-md-6 col-lg-4 mb-3">
+                                
+                            </div>
+                        
+                            <div class="col-md-6 col-lg-4 mb-3">
+                                
+                            </div>
+                        
+                            <div class="col-md-6 col-lg-4 mb-3">
+                                
+                            </div>
+                        
+                            <div class="col-md-6 col-lg-4 mb-3">
+                                
+                            </div>
+                        
+                    </div>
+                
+            </div>
+        </div>
+
+        
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-warning text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-brain"></i> Прогноз ML — оценка риска отказа
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-6 text-center">
+                            <h6 class="text-muted mb-3">Вероятность отказа</h6>
+                            <svg width="200" height="200" viewBox="0 0 200 200" style="margin: 0 auto; display: block;">
+                                <circle cx="100" cy="100" r="90" fill="none" stroke="#e9ecef" stroke-width="20"></circle>
+                                <circle cx="100" cy="100" r="90" fill="none" stroke="#27ae60" stroke-width="20" stroke-dasharray="193.4098340162224 565.48" stroke-linecap="round" style="transform: rotate(-90deg); transform-origin: 100px 100px;">
+                                </circle>
+                                <text x="100" y="100" font-size="48" font-weight="bold" text-anchor="middle" dy=".3em" fill="#27ae60">
+                                    34.2%
+                                </text>
+                                <text x="100" y="125" font-size="14" text-anchor="middle" fill="#7f8c8d">Риск</text>
+                            </svg>
+                        </div>
+
+                        <div class="col-md-6">
+                            <h6 class="text-muted mb-3">Классификация риска</h6>
+
+                            
+                            <div class="mb-4">
+                                <span class="badge p-3 audit-risk-badge audit-risk-badge--low">
+                                    LOW
+                                </span>
+                            </div>
+
+                            
+
+                            <small class="text-muted d-block">
+                                Модель: <code>Cooler Failure Predictor</code><br>
+                                Сгенерировано: 2026-04-26T21:25:59
+                            </small>
+                        </div>
+                    </div>
+
+                    
+                        
+                    
+                </div>
+            </div>
+        
+
+        
+
+        
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-exclamation-triangle"></i> Обнаруженные риски
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group">
+                        
+                            <div class="list-group-item list-group-item-action">
+                                <div class="d-flex w-100 justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">
+                                            <span class="badge risk-severity-badge risk-severity-badge--critical">
+                                                CRITICAL
+                                            </span>
+                                            Warranty
+                                        </h6>
+                                        <p class="mb-0 small text-muted">
+                                            <code>无保修</code>
+                                        </p>
+                                    </div>
+                                    <i class="fas fa-times-circle text-danger" style="font-size: 1.5rem;"></i>
+                                </div>
+                            </div>
+                        
+                            <div class="list-group-item list-group-item-action">
+                                <div class="d-flex w-100 justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">
+                                            <span class="badge risk-severity-badge risk-severity-badge--medium">
+                                                MEDIUM
+                                            </span>
+                                            Delivery
+                                        </h6>
+                                        <p class="mb-0 small text-muted">
+                                            <code>仅发货</code>
+                                        </p>
+                                    </div>
+                                    <i class="fas fa-times-circle text-danger" style="font-size: 1.5rem;"></i>
+                                </div>
+                            </div>
+                        
+                            <div class="list-group-item list-group-item-action">
+                                <div class="d-flex w-100 justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">
+                                            <span class="badge risk-severity-badge risk-severity-badge--low">
+                                                LOW
+                                            </span>
+                                            Price
+                                        </h6>
+                                        <p class="mb-0 small text-muted">
+                                            <code>价格</code>
+                                        </p>
+                                    </div>
+                                    <i class="fas fa-times-circle text-danger" style="font-size: 1.5rem;"></i>
+                                </div>
+                            </div>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        
+
+        
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-building"></i> Информация о поставщике
+                    </h5>
+                </div>
+                <div class="card-body">
+                    
+                        
+                    
+                </div>
+            </div>
+        
+
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="btn-group w-100 flex-wrap" role="group">
+                    <a href="Аудит текста.html" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Новый аудит
+                    </a>
+                    <a href="Загружка PDF — Система поставщиков.html" class="btn btn-outline-info">
+                        <i class="fas fa-file-pdf"></i> Загрузить PDF
+                    </a>
+                    <a href="Оборудование.html" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left"></i> Назад к панели
+                    </a>
+                    <button type="button" class="btn btn-outline-info" onclick="window.print()">
+                        <i class="fas fa-print"></i> Печать отчёта
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @media print {
+        .navbar,
+        footer,
+        .btn-group,
+        .breadcrumb {
+            display: none !important;
+        }
+
+        .card {
+            page-break-inside: avoid;
+        }
+    }
+
+    .stars {
+        font-size: 1.2rem;
+    }
+
+    .equipment-badge {
+        font-size: 1rem;
+    }
+
+    .audit-progress {
+        height: 25px;
+    }
+
+    .audit-progress-bar {
+        width: 0%;
+    }
+
+    .audit-status-card {
+        min-width: 200px;
+        border: 3px solid #95a5a6;
+    }
+
+    .audit-status-card--red {
+        background-color: #fee;
+        border-color: #e74c3c;
+    }
+
+    .audit-status-card--yellow {
+        background-color: #ffeaa7;
+        border-color: #f39c12;
+    }
+
+    .audit-status-card--green {
+        background-color: #d4edda;
+        border-color: #27ae60;
+    }
+
+    .audit-status-card--gray {
+        background-color: #e9ecef;
+        border-color: #95a5a6;
+    }
+
+    .audit-status-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .audit-status-icon--red,
+    .audit-status-title--red {
+        color: #e74c3c;
+    }
+
+    .audit-status-icon--yellow,
+    .audit-status-title--yellow {
+        color: #f39c12;
+    }
+
+    .audit-status-icon--green,
+    .audit-status-title--green {
+        color: #27ae60;
+    }
+
+    .audit-status-icon--gray,
+    .audit-status-title--gray {
+        color: #95a5a6;
+    }
+
+    .audit-status-title {
+        font-weight: bold;
+    }
+
+    .audit-risk-badge {
+        font-size: 1.1rem;
+    }
+
+    .audit-risk-badge--high {
+        background-color: #e74c3c;
+    }
+
+    .audit-risk-badge--medium {
+        background-color: #f39c12;
+    }
+
+    .audit-risk-badge--low {
+        background-color: #27ae60;
+    }
+
+    .audit-recommendation--high {
+        background-color: #fee;
+    }
+
+    .audit-recommendation--medium {
+        background-color: #ffeaa7;
+    }
+
+    .audit-recommendation--low {
+        background-color: #d4edda;
+    }
+
+    .price-status-badge {
+        font-size: 0.9rem;
+    }
+
+    .price-status-badge--overpriced {
+        background-color: #e74c3c;
+    }
+
+    .price-status-badge--underpriced {
+        background-color: #f39c12;
+    }
+
+    .price-status-badge--normal {
+        background-color: #27ae60;
+    }
+
+    .price-status-badge--unknown {
+        background-color: #95a5a6;
+    }
+
+    .risk-severity-badge--high {
+        background-color: #e74c3c;
+    }
+
+    .risk-severity-badge--medium {
+        background-color: #f39c12;
+    }
+
+    .risk-severity-badge--low {
+        background-color: #27ae60;
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.audit-progress-bar').forEach(function (bar) {
+        var confidence = parseFloat(bar.getAttribute('data-confidence') || '0');
+        if (!Number.isFinite(confidence)) {
+            confidence = 0;
+        }
+        var clamped = Math.max(0, Math.min(confidence, 100));
+        bar.style.width = clamped + '%';
+    });
+});
+</script>
+
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container-lg">
+            <p>© 2026 Система управления промышленным оборудованием | 
+                <span id="data-mode">📊 Продакшн (JSON (Demo Mode))</span>
+            </p>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem;">
+                <i class="fas fa-lock"></i> Безопасно | 
+                <i class="fas fa-database"></i> Умное управление данными
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="./Результаты аудита - Intelligent Model Dispatcher_files/bootstrap.bundle.min.js"></script>
+    
+    <!-- Base Scripts -->
+    <script>
+        // Get and display data mode
+        fetch('/api/status')
+            .then(response => response.json())
+            .then(data => {
+                const modeElement = document.getElementById('data-mode');
+                if (modeElement) {
+                    modeElement.textContent = '📊 ' + (data.mode === 'PRODUCTION' ? 'Продакшн' : 'Локальная разработка') + ' (' + data.data_source + ')';
+                }
+            })
+            .catch(error => console.log('Не удалось получить статус:', error));
+        
+        // Auto-dismiss alerts after 5 seconds
+        document.querySelectorAll('.alert').forEach(alert => {
+            setTimeout(() => {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            }, 5000);
+        });
+    </script>
+    
+    
+
+</body></html>

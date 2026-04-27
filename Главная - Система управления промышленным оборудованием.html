@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)http://localhost:5052/ -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная - Система управления промышленным оборудованием</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="./Главная - Система управления промышленным оборудованием_files/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="./Главная - Система управления промышленным оборудованием_files/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --light-bg: #ecf0f1;
+            --dark-text: #2c3e50;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: var(--dark-text);
+        }
+        
+        /* Navigation Bar */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            margin-left: 1rem;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+        }
+        
+        .nav-link.active {
+            color: white !important;
+            border-bottom: 3px solid white;
+        }
+        
+        /* Main Container */
+        .main-container {
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            font-weight: 600;
+        }
+        
+        /* Tables */
+        .table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .table thead {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .table th {
+            border: none;
+            font-weight: 600;
+            padding: 1rem;
+        }
+        
+        .table td {
+            border-color: #e0e0e0;
+            padding: 1rem;
+        }
+        
+        .table tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        /* Buttons */
+        .btn {
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.6rem 1.5rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            border-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+        }
+        
+        .btn-success:hover {
+            background-color: #229954;
+            border-color: #229954;
+        }
+        
+        /* Forms */
+        .form-control, .form-select {
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            padding: 0.75rem 1rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Alerts */
+        .alert {
+            border-radius: 8px;
+            border: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .alert-warning {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .alert-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        /* Badges */
+        .badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        .badge-success {
+            background-color: var(--success-color);
+        }
+        
+        .badge-warning {
+            background-color: var(--warning-color);
+        }
+        
+        .badge-danger {
+            background-color: var(--danger-color);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            background-color: transparent;
+            padding: 1rem 0;
+        }
+        
+        .breadcrumb-item {
+            color: var(--primary-color);
+        }
+        
+        .breadcrumb-item.active {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+        
+        /* Status Indicators */
+        .status-active {
+            color: var(--success-color);
+            font-weight: 600;
+        }
+        
+        .status-maintenance {
+            color: var(--warning-color);
+            font-weight: 600;
+        }
+        
+        .status-discontinued {
+            color: var(--danger-color);
+            font-weight: 600;
+            text-decoration: line-through;
+        }
+        
+        /* Loading Spinner */
+        .spinner-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 300px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 1rem 0;
+            }
+            
+            .card {
+                margin-bottom: 1rem;
+            }
+            
+            .nav-link {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+            
+            .table {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+    
+    
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-lg">
+            <a class="navbar-brand" href="/index.html">
+                <i class="fas fa-cogs"></i> Система оборудования
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    
+                        <li class="nav-item">
+                            <a class="nav-link" href="/login.html">
+                                <i class="fas fa-sign-in-alt"></i> Войти
+                            </a>
+                        </li>
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Flash Messages -->
+    
+        
+            <div class="container-lg mt-4">
+                
+                    <div class="alert alert-info alert-dismissible fade" role="alert">
+                        You have been logged out
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                
+            </div>
+        
+    
+    
+    <!-- Main Content -->
+    <main class="main-container">
+        <div class="container-lg">
+            
+<div class="container-fluid py-5">
+    <!-- Hero Section -->
+    <div class="row mb-5">
+        <div class="col-lg-12">
+            <div class="text-center mb-5">
+                <h1 class="display-3 fw-bold mb-3" style="color: #2c3e50;">
+                    <i class="fas fa-industry" style="color: #3498db;"></i>
+                    Система поставок и оборудования
+                </h1>
+                <p class="lead text-muted mb-0">
+                    Полноценная платформа для управления поставщиками, аудита оборудования, обработки PDF и прогнозирования спроса
+                </p>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- Not Logged In -->
+    <div class="row">
+        <div class="col-lg-6 mx-auto">
+            
+            
+            <a href="#" class="btn btn-primary btn-lg w-100 mb-3">
+                <i class="fas fa-sign-in-alt"></i> Войти
+            </a>
+            
+            <div class="p-4 bg-light rounded border mb-5">
+                <h6 class="mb-3"><i class="fas fa-user-circle"></i> Демо-данные:</h6>
+                <p class="small text-muted mb-1"><strong>Имя пользователя:</strong> dilnazshanova</p>
+                <p class="small text-muted mb-0"><strong>Пароль:</strong> Aa1234</p>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<style>
+.border-left-success { border-left: 4px solid #27ae60; }
+.border-left-primary { border-left: 4px solid #3498db; }
+.border-left-warning { border-left: 4px solid #f39c12; }
+.border-left-info { border-left: 4px solid #17a2b8; }
+.feature-box { transition: all 0.3s ease; }
+.feature-box:hover { 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+</style>
+
+<!-- System Information Section -->
+<div class="row mt-5 pt-5 border-top">
+    <div class="col-lg-8 mx-auto">
+        <h3 class="mb-4 text-center">
+            <i class="fas fa-info-circle"></i> Информация о системе
+        </h3>
+        
+        <div id="system-info" class="row">
+            <div class="col-md-6 mb-3">
+                <div class="card border-left border-primary">
+                    <div class="card-body">
+                        <h6 class="text-primary mb-2">
+                            <i class="fas fa-cogs"></i> Режим данных
+                        </h6>
+                        <p id="data-mode-info" class="mb-0">☁️ Продакшн (JSON-мок)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <div class="card border-left border-success">
+                    <div class="card-body">
+                        <h6 class="text-success mb-2">
+                            <i class="fas fa-database"></i> Доступные записи
+                        </h6>
+                        <p id="records-count" class="mb-0">20 записей оборудования доступно</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container-lg">
+            <p>© 2026 Система управления промышленным оборудованием | 
+                <span id="data-mode">📊 Продакшн (JSON (Demo Mode))</span>
+            </p>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem;">
+                <i class="fas fa-lock"></i> Безопасно | 
+                <i class="fas fa-database"></i> Умное управление данными
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="./Главная - Система управления промышленным оборудованием_files/bootstrap.bundle.min.js"></script>
+    
+    <!-- Base Scripts -->
+    <script>
+        // Get and display data mode
+        fetch('/api/status')
+            .then(response => response.json())
+            .then(data => {
+                const modeElement = document.getElementById('data-mode');
+                if (modeElement) {
+                    modeElement.textContent = '📊 ' + (data.mode === 'PRODUCTION' ? 'Продакшн' : 'Локальная разработка') + ' (' + data.data_source + ')';
+                }
+            })
+            .catch(error => console.log('Не удалось получить статус:', error));
+        
+        // Auto-dismiss alerts after 5 seconds
+        document.querySelectorAll('.alert').forEach(alert => {
+            setTimeout(() => {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            }, 5000);
+        });
+    </script>
+    
+    
+<script>
+    // Загрузка статуса системы
+    fetch('/api/status')
+        .then(response => response.json())
+        .then(data => {
+            const modeInfo = document.getElementById('data-mode-info');
+            const recordsCount = document.getElementById('records-count');
+            
+            if (modeInfo) {
+                const modeText = data.mode === 'PRODUCTION' ? '☁️ Продакшн (JSON-мок)' : '💻 Локальная разработка (PostgreSQL)';
+                modeInfo.textContent = modeText;
+            }
+            
+            if (recordsCount) {
+                recordsCount.textContent = data.records + ' записей оборудования доступно';
+            }
+        })
+        .catch(error => {
+            console.log('Не удалось получить статус:', error);
+            document.getElementById('data-mode-info').textContent = 'Не удалось загрузить';
+            document.getElementById('records-count').textContent = 'Не удалось загрузить';
+        });
+</script>
+
+
+</body></html>

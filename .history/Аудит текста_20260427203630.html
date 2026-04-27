@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<!-- saved from url=(0027)http://localhost:5052/audit -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аудит текста</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="./Аудит текста_files/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="./Аудит текста_files/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --light-bg: #ecf0f1;
+            --dark-text: #2c3e50;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: var(--dark-text);
+        }
+        
+        /* Navigation Bar */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            margin-left: 1rem;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+        }
+        
+        .nav-link.active {
+            color: white !important;
+            border-bottom: 3px solid white;
+        }
+        
+        /* Main Container */
+        .main-container {
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            font-weight: 600;
+        }
+        
+        /* Tables */
+        .table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .table thead {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .table th {
+            border: none;
+            font-weight: 600;
+            padding: 1rem;
+        }
+        
+        .table td {
+            border-color: #e0e0e0;
+            padding: 1rem;
+        }
+        
+        .table tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        /* Buttons */
+        .btn {
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.6rem 1.5rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            border-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+        }
+        
+        .btn-success:hover {
+            background-color: #229954;
+            border-color: #229954;
+        }
+        
+        /* Forms */
+        .form-control, .form-select {
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            padding: 0.75rem 1rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Alerts */
+        .alert {
+            border-radius: 8px;
+            border: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .alert-warning {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .alert-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        /* Badges */
+        .badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        .badge-success {
+            background-color: var(--success-color);
+        }
+        
+        .badge-warning {
+            background-color: var(--warning-color);
+        }
+        
+        .badge-danger {
+            background-color: var(--danger-color);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            background-color: transparent;
+            padding: 1rem 0;
+        }
+        
+        .breadcrumb-item {
+            color: var(--primary-color);
+        }
+        
+        .breadcrumb-item.active {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+        
+        /* Status Indicators */
+        .status-active {
+            color: var(--success-color);
+            font-weight: 600;
+        }
+        
+        .status-maintenance {
+            color: var(--warning-color);
+            font-weight: 600;
+        }
+        
+        .status-discontinued {
+            color: var(--danger-color);
+            font-weight: 600;
+            text-decoration: line-through;
+        }
+        
+        /* Loading Spinner */
+        .spinner-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 300px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 1rem 0;
+            }
+            
+            .card {
+                margin-bottom: 1rem;
+            }
+            
+            .nav-link {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+            
+            .table {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+    
+    
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-lg">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-cogs"></i> Система оборудования
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    
+                        <li class="nav-item">
+                            <a class="nav-link " href="Оборудование.html">
+                                <i class="fas fa-chart-line"></i> Панель управления
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="Suppliers - Industrial Supply System.html">
+                                <i class="fas fa-building"></i> Поставщики
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="Products - Industrial Supply System.html">
+                                <i class="fas fa-boxes"></i> Продукты
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="Прогноз спроса - Industrial Supply System.html">
+                                <i class="fas fa-crystal-ball"></i> Прогноз
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="Цепь поставок - Industrial Supply System.html">
+                                <i class="fas fa-project-diagram"></i> Цепочка поставок
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="Статус системы.html">
+                                <i class="fas fa-info-circle"></i> Статус
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="Аудит текста.html" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle"></i> dilnazshanova
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#">
+                                    <i class="fas fa-sign-out-alt"></i> Выйти
+                                </a></li>
+                            </ul>
+                        </li>
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Flash Messages -->
+    
+        
+    
+    
+    <!-- Main Content -->
+    <main class="main-container">
+        <div class="container-lg">
+            
+<div class="container py-4">
+  <div class="row g-4">
+    <div class="col-12 col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <div class="mb-4">
+            <h1 class="h3 mb-2">Аудит текста</h1>
+            <p class="text-muted mb-0">
+              Вставьте описание поставщика, отчёт или заметку по оборудованию и получите структурированный разбор.
+            </p>
+          </div>
+
+          <form method="post" class="audit-form">
+            <div class="mb-3">
+              <label for="audit_text" class="form-label">Текст для аудита</label>
+              <textarea id="audit_text" name="audit_text" class="form-control" rows="12" placeholder="Вставьте сюда текст, который нужно проверить..." required=""></textarea>
+              <div class="form-text">Можно вставить русский, английский или китайский текст.</div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-search me-1"></i> Выполнить аудит
+              </button>
+              <button type="button" class="btn btn-outline-secondary" onclick="loadExample(&#39;pump&#39;)">
+                Пример насоса
+              </button>
+              <button type="button" class="btn btn-outline-secondary" onclick="loadExample(&#39;valve&#39;)">
+                Пример клапана
+              </button>
+              <button type="button" class="btn btn-outline-secondary" onclick="loadExample(&#39;cooler&#39;)">
+                Пример охладителя
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card shadow-sm mt-4">
+        <div class="card-body">
+          <h2 class="h5 mb-3">Что можно отправить на аудит</h2>
+          <ul class="mb-0">
+            <li>Описание поставщика или подрядчика.</li>
+            <li>Сводку по качеству, срокам или поставкам.</li>
+            <li>Комментарии из служебных записок, писем и отчётов.</li>
+            <li>Короткие фрагменты или большие текстовые блоки.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body p-4">
+          <h2 class="h5 mb-3">Подсказка</h2>
+          <p class="text-muted">
+            Используйте примеры, если хотите быстро проверить работу анализа. Затем замените текст на свой документ.
+          </p>
+          
+
+          <h3 class="h6 mb-2">Примеры</h3>
+          <div class="d-grid gap-2">
+            <button type="button" class="btn btn-light text-start border" onclick="loadExample(&#39;pump&#39;)">
+              <strong>Насос:</strong> Kaishan KS-30, RPM, момент, температура, цена, предоплата.
+            </button>
+            <button type="button" class="btn btn-light text-start border" onclick="loadExample(&#39;valve&#39;)">
+              <strong>Клапан:</strong> Rexroth 4WRZ10, давление, температура, гарантия и условия.
+            </button>
+            <button type="button" class="btn btn-light text-start border" onclick="loadExample(&#39;cooler&#39;)">
+              <strong>Охладитель:</strong> DENAIR DA-100, мощность, давление, условия поставки.
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const examples = {
+    pump: `Наименование: Насос центробежный Kaishan KS-30
+Тип: Axial Flow Pump
+Технические характеристики:
+- Частота вращения: 1500 RPM
+- Момент крутящий: 42.5 Nm
+- Температура окружающей среды: 298.1 K
+- Температура процесса: 308.6 K
+- Мощность: 30 кВт
+Цена: USD 2,500
+Производитель: Kaishan Limited (China)
+Условия поставки: FOB Shanghai
+Требования: 100% предоплата перед отправкой
+Гарантия: 12 месяцев
+Доставка: 30 дней`,
+    valve: `Equipment Specification:
+Product: Directional Control Valve - Rexroth 4WRZ10
+Type: Proportional Directional Valve
+Technical Data:
+- Rotational Speed: 1600 RPM
+- Torque: 38.7 Nm
+- Air Temperature: 298.5 K
+- Process Temperature: 309.0 K
+- Pressure Rating: 350 bar max
+Price: $1,800 USD
+Supplier: Atlas Copco Industrial
+Terms: No warranty provided, as-is condition only
+Payment: 50% prepayment, 50% on delivery
+Delivery: 45 days lead time`,
+    cooler: `产品名称: 冷却器系统 DENAIR DA-100
+设备类型: 空气冷却器
+技术参数:
+- 转速: 2000 RPM
+- 扭矩: 35.2 Nm
+- 环境温度: 299.2 K
+- 工艺温度: 309.5 K
+- 冷却能力: 150 kW
+- 压力: 25 bar
+价格: CNY 18,000 (约 $2,500)
+制造商: DENAIR Group (China)
+条件: 仅发货，不可退货，无保修
+支付方式: 100% 预付款
+运输: 海运45天`
+  };
+
+  function loadExample(type) {
+    const textarea = document.getElementById('audit_text');
+    if (textarea && examples[type]) {
+      textarea.value = examples[type];
+      textarea.focus();
+      textarea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+</script>
+
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container-lg">
+            <p>© 2026 Система управления промышленным оборудованием | 
+                <span id="data-mode">📊 Продакшн (JSON (Demo Mode))</span>
+            </p>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem;">
+                <i class="fas fa-lock"></i> Безопасно | 
+                <i class="fas fa-database"></i> Умное управление данными
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="./Аудит текста_files/bootstrap.bundle.min.js"></script>
+    
+    <!-- Base Scripts -->
+    <script>
+        // Get and display data mode
+        fetch('/api/status')
+            .then(response => response.json())
+            .then(data => {
+                const modeElement = document.getElementById('data-mode');
+                if (modeElement) {
+                    modeElement.textContent = '📊 ' + (data.mode === 'PRODUCTION' ? 'Продакшн' : 'Локальная разработка') + ' (' + data.data_source + ')';
+                }
+            })
+            .catch(error => console.log('Не удалось получить статус:', error));
+        
+        // Auto-dismiss alerts after 5 seconds
+        document.querySelectorAll('.alert').forEach(alert => {
+            setTimeout(() => {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            }, 5000);
+        });
+    </script>
+    
+    
+
+</body></html>
